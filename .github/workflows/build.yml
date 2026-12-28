@@ -18,6 +18,14 @@ jobs:
           gradle-version: '8.9'
       - name: 압축 풀기
         run: unzip -o MyIP.zip
+      - name: 수정한 코드 덮어쓰기
+        run: |
+          if [ -f MainActivity.kt ]; then
+            cp MainActivity.kt MyIP/app/src/main/java/com/example/myip/
+          fi
+          if [ -f AndroidManifest.xml ]; then
+            cp AndroidManifest.xml MyIP/app/src/main/
+          fi
       - name: APK 빌드
         working-directory: MyIP
         run: gradle :app:assembleDebug
